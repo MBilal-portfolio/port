@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Bilal — Filmmaker</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --deep: #0f0f0f;
+    --surface: #161616;
+    --card: #1c1c1c;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.18);
+    --gold: #c9a84c;
+    --gold-light: #e8c97e;
+    --gold-dim: rgba(201,168,76,0.15);
+    --white: #f5f0e8;
+    --muted: #888070;
+    --text: #d4cdc0;
+    --red-accent: #8b2020;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.2s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.08s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s;
+    transform: translate(-50%, -50%);
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* Film grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9000;
+    opacity: 0.35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--white);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: flex-end;
+    padding: 0 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 30%, rgba(80,40,10,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(30,15,5,0.4) 0%, transparent 50%);
+  }
+  .hero-filmstrip {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 32%;
+    display: flex; flex-direction: column;
+    opacity: 0.12;
+  }
+  .strip-frame {
+    flex: 1;
+    border: 1px solid var(--gold);
+    margin: 2px 0;
+    position: relative;
+  }
+  .strip-perf {
+    position: absolute; left: -18px; top: 50%;
+    transform: translateY(-50%);
+    width: 12px; height: 12px;
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+  }
+  .hero-frame-counter {
+    position: absolute; top: 8rem; right: 4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    writing-mode: vertical-lr;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 720px; }
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 8vw, 8rem);
+    font-weight: 300;
+    line-height: 0.92;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-tagline {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 420px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    padding: 0.9rem 2rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .hero-cta:hover { background: var(--gold-dim); }
+  .hero-scroll {
+    position: absolute; bottom: 3rem; right: 4rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+  .scroll-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    writing-mode: vertical-lr;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 4rem; }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-tag::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 3rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--deep); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-visual {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .about-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+  .about-visual::after {
+    content: 'MB';
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    letter-spacing: 0.2em;
+  }
+  .frame-corner {
+    position: absolute;
+    width: 24px; height: 24px;
+    border-color: var(--gold);
+    border-style: solid;
+  }
+  .fc-tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+  .fc-tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
+  .fc-bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
+  .fc-br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  .about-text p.lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.5;
+    margin-bottom: 2rem;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 2.5rem;
+    border: 1px solid var(--border);
+  }
+  .stat {
+    background: var(--surface);
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* ── WORK SAMPLES ── */
+  #work { background: var(--black); }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+  }
+  .work-card {
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    background: var(--surface);
+    transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .work-card:hover { transform: translateY(-4px); }
+  .work-card.featured { grid-column: span 7; }
+  .work-card.secondary { grid-column: span 5; }
+  .work-card.third { grid-column: span 4; }
+  .work-card.fourth { grid-column: span 5; }
+  .work-card.fifth { grid-column: span 3; }
+  .work-thumb {
+    aspect-ratio: 16/9;
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+  }
+  .work-thumb-inner {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play-icon {
+    width: 52px; height: 52px;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+    background: rgba(0,0,0,0.4);
+  }
+  .play-icon svg { fill: var(--gold); margin-left: 4px; }
+  .work-card:hover .play-icon {
+    background: var(--gold-dim);
+    border-color: var(--gold);
+    transform: scale(1.1);
+  }
+  .work-gradient {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.95) 0%, transparent 50%);
+  }
+  .work-info {
+    padding: 1.2rem 1.2rem 1.4rem;
+    position: relative;
+  }
+  .work-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .work-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .work-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+  .featured-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    background: var(--gold);
+    color: #000;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    font-weight: 400;
+  }
+
+  /* Zaavia special card */
+  .zaavia-card {
+    grid-column: span 12;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.3s;
+    margin-bottom: 0.5rem;
+  }
+  .zaavia-card:hover { border-color: rgba(201,168,76,0.35); }
+  .zaavia-visual {
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #1a0f00 0%, #0f0800 50%, #080505 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .zaavia-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 40% 50%, rgba(201,168,76,0.12) 0%, transparent 60%);
+  }
+  .zaavia-title-bg {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(201,168,76,0.08);
+    position: absolute;
+    letter-spacing: 0.05em;
+    user-select: none;
+  }
+  .zaavia-play {
+    width: 72px; height: 72px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+    background: rgba(0,0,0,0.5);
+    transition: all 0.4s;
+  }
+  .zaavia-card:hover .zaavia-play {
+    border-color: var(--gold);
+    background: var(--gold-dim);
+    transform: scale(1.08);
+  }
+  .zaavia-play svg { fill: var(--gold); margin-left: 6px; }
+  .zaavia-info {
+    padding: 2.5rem;
+    display: flex; flex-direction: column; justify-content: center;
+    border-left: 1px solid var(--border);
+  }
+  .zaavia-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .zaavia-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .zaavia-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .zaavia-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .zaavia-desc {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  .zaavia-specs {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .spec-pill {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .spec-pill.highlight {
+    border-color: rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    background: var(--gold-dim);
+  }
+
+  /* ── PROJECT DETAILS ── */
+  #projects { background: var(--deep); }
+  .project-detail {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+    align-items: start;
+  }
+  .project-detail:first-of-type { border-top: none; padding-top: 0; }
+  .proj-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.12);
+    line-height: 1;
+    margin-bottom: -1rem;
+  }
+  .proj-meta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .proj-meta-title em { font-style: italic; color: var(--gold-light); }
+  .proj-meta-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .proj-tag {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .proj-body p {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+  }
+  .proj-details-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 1.5rem;
+  }
+  .proj-detail-item {
+    background: var(--card);
+    padding: 1rem;
+  }
+  .proj-detail-item dt {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .proj-detail-item dd {
+    font-size: 0.88rem;
+    color: var(--white);
+    font-weight: 400;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--black); }
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+  .skill-category { margin-bottom: 2.5rem; }
+  .skill-cat-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .skill-name {
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .skill-bar-wrap {
+    width: 120px;
+    height: 2px;
+    background: rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .skill-bar {
+    height: 100%;
+    background: linear-gradient(to right, var(--gold), var(--gold-light));
+    position: relative;
+  }
+  .skill-bar::after {
+    content: '';
+    position: absolute; right: 0; top: -3px;
+    width: 8px; height: 8px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(201,168,76,0.6);
+  }
+  .skills-tools {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .tools-grid {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .tool-pill {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--text);
+    transition: all 0.3s;
+  }
+  .tool-pill:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--gold-dim);
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--deep); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .testimonial-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .testimonial-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-3px);
+  }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 0.8rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+  .author-avatar {
+    width: 36px; height: 36px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 0.1rem;
+  }
+  .author-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .stars {
+    margin-left: auto;
+    display: flex; gap: 2px;
+  }
+  .star { color: var(--gold); font-size: 0.7rem; }
+
+  /* ── REFLECTIONS ── */
+  #reflections { background: var(--black); }
+  .reflections-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  .reflection-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: border-color 0.3s;
+  }
+  .reflection-card:hover { border-color: rgba(201,168,76,0.25); }
+  .reflection-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    background: var(--gold-dim);
+  }
+  .reflection-icon span { font-size: 1rem; }
+  .reflection-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .reflection-text {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--text);
+  }
+  .self-assessment {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    margin-top: 1rem;
+  }
+  .assessment-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 2rem;
+  }
+  .assessment-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .assessment-item {}
+  .assessment-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+  .assessment-score {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .assessment-bar {
+    height: 2px;
+    background: rgba(255,255,255,0.06);
+    margin-bottom: 0.5rem;
+  }
+  .assessment-bar-fill {
+    height: 100%;
+    background: var(--gold);
+  }
+  .assessment-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 0.1em;
+  }
+  .footer-brand span { color: var(--gold); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── DIVIDER ── */
+  .reel-divider {
+    display: flex; align-items: center;
+    padding: 0 4rem;
+    gap: 1rem;
+    overflow: hidden;
+    height: 2rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .reel-track {
+    display: flex; gap: 0.5rem;
+    animation: scrollReel 20s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes scrollReel {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .reel-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 1.5rem;
+  }
+  .reel-sep { color: var(--gold); opacity: 0.4; }
+
+  /* Animations */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Muhammad Bilal</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#reflections">Reflections</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-filmstrip">
+    <div class="strip-frame"><div class="strip-perf"></div></div>
+    <div class="strip-frame"><div class="strip-perf"></div></div>
+    <div class="strip-frame"><div class="strip-perf"></div></div>
+    <div class="strip-frame"><div class="strip-perf"></div></div>
+    <div class="strip-frame"><div class="strip-perf"></div></div>
+    <div class="strip-frame"><div class="strip-perf"></div></div>
+    <div class="strip-frame"><div class="strip-perf"></div></div>
+    <div class="strip-frame"><div class="strip-perf"></div></div>
+  </div>
+  <div class="hero-frame-counter">24fps · 1080p · DCP</div>
+  <div class="hero-content">
+    <div class="hero-label">Filmmaker & Visual Storyteller</div>
+    <h1>Muhammad<br><em>Bilal</em></h1>
+    <p class="hero-tagline">Crafting cinematic narratives that transcend the frame. A student filmmaker driven by the belief that every story deserves its most powerful telling.</p>
+    <a href="#work" class="hero-cta">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="currentColor"/></svg>
+      View my work
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Scroll</span>
+  </div>
+</section>
+
+<!-- REEL DIVIDER -->
+<div class="reel-divider">
+  <div class="reel-track" id="reelTrack"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="fade-in">
+    <div class="section-tag">01 — About</div>
+    <h2 class="section-title">The Person<br>Behind the <em>Lens</em></h2>
+  </div>
+  <div class="about-grid fade-in">
+    <div class="about-visual">
+      <div class="frame-corner fc-tl"></div>
+      <div class="frame-corner fc-tr"></div>
+      <div class="frame-corner fc-bl"></div>
+      <div class="frame-corner fc-br"></div>
+    </div>
+    <div class="about-text">
+      <p class="lead">"Cinema is not a craft. It's the art of putting film in order." — Jean-Luc Godard</p>
+      <p>I'm Muhammad Bilal, a university student pursuing filmmaking with a deep conviction that visual storytelling is one of humanity's most profound means of connection. My work lives at the intersection of raw emotion and deliberate craft — where every frame is a decision, and every cut carries weight.</p>
+      <p>Growing up captivated by the language of cinema, I've dedicated my academic journey to understanding not just how films are made, but why they move us. From short-form narratives to experimental documentary, I approach each project as an opportunity to ask difficult questions through a visual vocabulary.</p>
+      <p>Currently based at university, I'm building a body of work that spans drama, documentary, and experimental forms — always searching for that one image that says everything words cannot.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-num">6+</span>
+          <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Genres</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">2+</span>
+          <span class="stat-label">Years</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section id="work">
+  <div class="fade-in">
+    <div class="section-tag">02 — Work Samples</div>
+    <h2 class="section-title">Selected<br><em>Works</em></h2>
+  </div>
+
+  <!-- Zaavia — Featured Project -->
+  <div class="zaavia-card fade-in">
+    <div class="zaavia-visual">
+      <span class="zaavia-title-bg">Zaavia</span>
+      <div class="zaavia-play">
+        <svg width="22" height="22" viewBox="0 0 22 22"><polygon points="5,2 20,11 5,20"/></svg>
+      </div>
+    </div>
+    <div class="zaavia-info">
+      <div class="zaavia-badge">Featured Film · 2024</div>
+      <div class="zaavia-name">Zaavia</div>
+      <div class="zaavia-sub">Short Film &nbsp;·&nbsp; 5 min 40 sec</div>
+      <p class="zaavia-desc">A meditative short film exploring the concept of perspective — "zaavia" means angle or viewpoint in Urdu. The film follows a silent journey through contrasting urban and natural spaces, questioning how our physical and emotional vantage points shape the stories we tell ourselves.</p>
+      <div class="zaavia-specs">
+        <span class="spec-pill highlight">5:40 Runtime</span>
+        <span class="spec-pill highlight">Short Film</span>
+        <span class="spec-pill">Drama</span>
+        <span class="spec-pill">Original Score</span>
+        <span class="spec-pill">1080p</span>
+        <span class="spec-pill">Director</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="work-grid fade-in">
+    <div class="work-card featured">
+      <div class="work-thumb">
+        <div class="work-thumb-inner">
+          <div class="play-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13"/></svg>
+          </div>
+        </div>
+        <div class="work-gradient"></div>
+      </div>
+      <div class="work-info">
+        <div class="work-type">Documentary Short</div>
+        <div class="work-title">Karachi, 3 AM</div>
+        <div class="work-meta">2024 · 12 min · Director / DP</div>
+      </div>
+    </div>
+    <div class="work-card secondary">
+      <span class="featured-badge">Award Entry</span>
+      <div class="work-thumb">
+        <div class="work-thumb-inner">
+          <div class="play-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13"/></svg>
+          </div>
+        </div>
+        <div class="work-gradient"></div>
+      </div>
+      <div class="work-info">
+        <div class="work-type">Narrative Film</div>
+        <div class="work-title">The Last Letter</div>
+        <div class="work-meta">2023 · 8 min · Writer / Director</div>
+      </div>
+    </div>
+    <div class="work-card fourth">
+      <div class="work-thumb">
+        <div class="work-thumb-inner">
+          <div class="play-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13"/></svg>
+          </div>
+        </div>
+        <div class="work-gradient"></div>
+      </div>
+      <div class="work-info">
+        <div class="work-type">Experimental</div>
+        <div class="work-title">Unnamed Spaces</div>
+        <div class="work-meta">2023 · 4 min · Solo Production</div>
+      </div>
+    </div>
+    <div class="work-card third">
+      <div class="work-thumb">
+        <div class="work-thumb-inner">
+          <div class="play-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13"/></svg>
+          </div>
+        </div>
+        <div class="work-gradient"></div>
+      </div>
+      <div class="work-info">
+        <div class="work-type">Music Video</div>
+        <div class="work-title">Rawayat</div>
+        <div class="work-meta">2024 · 3:42 · Director</div>
+      </div>
+    </div>
+    <div class="work-card fifth">
+      <div class="work-thumb">
+        <div class="work-thumb-inner">
+          <div class="play-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13"/></svg>
+          </div>
+        </div>
+        <div class="work-gradient"></div>
+      </div>
+      <div class="work-info">
+        <div class="work-type">Portrait Doc</div>
+        <div class="work-title">Craftspeople</div>
+        <div class="work-meta">2023 · 9 min · DP / Editor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT DETAILS -->
+<section id="projects">
+  <div class="fade-in">
+    <div class="section-tag">03 — Project Details</div>
+    <h2 class="section-title">Behind the<br><em>Frame</em></h2>
+  </div>
+
+  <!-- Zaavia Detail -->
+  <div class="project-detail fade-in">
+    <div>
+      <div class="proj-num">01</div>
+      <div class="proj-meta-title"><em>Zaavia</em></div>
+      <div class="proj-meta-sub">Short Film · 2024</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Drama</span>
+        <span class="proj-tag">Original</span>
+        <span class="proj-tag">Director</span>
+        <span class="proj-tag">Writer</span>
+      </div>
+    </div>
+    <div class="proj-body">
+      <p>Zaavia — meaning "angle" or "perspective" in Urdu — is a 5-minute 40-second short film that examines the deeply human experience of viewpoint. The film is structured around a series of visual juxtapositions: the crowded and the solitary, the still and the kinetic, the familiar and the foreign.</p>
+      <p>Conceived and directed entirely by Muhammad Bilal, the project was developed over four months through extensive location scouting, storyboard iteration, and test photography. The cinematography draws on deep focus and deliberate framing to ensure that each shot communicates a distinct emotional perspective before a word is spoken.</p>
+      <dl class="proj-details-grid">
+        <div class="proj-detail-item">
+          <dt>Duration</dt>
+          <dd>5 min 40 sec</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Format</dt>
+          <dd>1080p / 24fps</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Language</dt>
+          <dd>Urdu / Silent</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Role</dt>
+          <dd>Writer · Director · DP</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Production</dt>
+          <dd>University Film Dept.</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Status</dt>
+          <dd>Completed · 2024</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="project-detail fade-in">
+    <div>
+      <div class="proj-num">02</div>
+      <div class="proj-meta-title"><em>Karachi, 3 AM</em></div>
+      <div class="proj-meta-sub">Documentary · 2024</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Documentary</span>
+        <span class="proj-tag">Urban</span>
+        <span class="proj-tag">Observational</span>
+      </div>
+    </div>
+    <div class="proj-body">
+      <p>An observational documentary that follows three individuals who inhabit Karachi's streets during the late-night hours — a chai seller, a night watchman, and a student commuter. The film forgoes narration entirely, relying on ambient sound and the subjects' natural behaviour to construct its narrative.</p>
+      <p>The project demanded extensive pre-production research and negotiation to build trust with subjects, followed by two weeks of overnight shoots across the city. It represents a significant technical and human challenge that shaped Muhammad's approach to documentary ethics.</p>
+      <dl class="proj-details-grid">
+        <div class="proj-detail-item">
+          <dt>Duration</dt>
+          <dd>12 min</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Method</dt>
+          <dd>Observational Doc</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Location</dt>
+          <dd>Karachi, Pakistan</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Role</dt>
+          <dd>Director · Cinematographer</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Subjects</dt>
+          <dd>3 Individuals</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Status</dt>
+          <dd>In Post-Production</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="project-detail fade-in">
+    <div>
+      <div class="proj-num">03</div>
+      <div class="proj-meta-title"><em>The Last Letter</em></div>
+      <div class="proj-meta-sub">Narrative Film · 2023</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Narrative</span>
+        <span class="proj-tag">Drama</span>
+        <span class="proj-tag">Award Entry</span>
+      </div>
+    </div>
+    <div class="proj-body">
+      <p>A quiet drama about a woman who discovers an unsent letter written by her late grandmother, drawing her into a search for answers about a choice that was never made. The film is Muhammad's first major scripted work and was entered into two university-level film competitions.</p>
+      <p>Working with a small cast and crew, the production leaned heavily on natural light and intimate close-ups to convey emotional proximity. The editing process, which went through eleven cuts, was a formative lesson in the discipline of restraint.</p>
+      <dl class="proj-details-grid">
+        <div class="proj-detail-item">
+          <dt>Duration</dt>
+          <dd>8 min</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Genre</dt>
+          <dd>Drama</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Cast</dt>
+          <dd>2 Principals</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Role</dt>
+          <dd>Writer · Director</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Cuts</dt>
+          <dd>11 Iterations</dd>
+        </div>
+        <div class="proj-detail-item">
+          <dt>Status</dt>
+          <dd>Completed · Screened</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-in">
+    <div class="section-tag">04 — Skills</div>
+    <h2 class="section-title">Craft &<br><em>Expertise</em></h2>
+  </div>
+  <div class="skills-layout fade-in">
+    <div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Production</div>
+        <div class="skill-item"><span class="skill-name">Cinematography</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Direction</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Screenwriting</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Lighting Design</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Sound Recording</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:65%"></div></div></div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Post-Production</div>
+        <div class="skill-item"><span class="skill-name">Video Editing</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Color Grading</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Sound Design</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:68%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Motion Graphics</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:55%"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Creative</div>
+        <div class="skill-item"><span class="skill-name">Visual Storytelling</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Storyboarding</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Documentary Research</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:74%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Location Scouting</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Casting & Direction</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:71%"></div></div></div>
+      </div>
+      <div class="skills-tools">
+        <div class="skill-cat-title">Tools & Software</div>
+        <div class="tools-grid">
+          <span class="tool-pill">Adobe Premiere Pro</span>
+          <span class="tool-pill">DaVinci Resolve</span>
+          <span class="tool-pill">After Effects</span>
+          <span class="tool-pill">Audition</span>
+          <span class="tool-pill">Final Draft</span>
+          <span class="tool-pill">Lightroom</span>
+          <span class="tool-pill">Photoshop</span>
+          <span class="tool-pill">DSLR / Mirrorless</span>
+          <span class="tool-pill">Rode Microphones</span>
+          <span class="tool-pill">Gimbal Operation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="fade-in">
+    <div class="section-tag">05 — Testimonials</div>
+    <h2 class="section-title">What Others<br><em>Say</em></h2>
+  </div>
+  <div class="testimonials-grid fade-in">
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">Muhammad's eye for composition is rare in a student at his stage. Zaavia showed a maturity of vision that many professionals spend years developing. He understands silence as a tool.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AH</div>
+        <div>
+          <div class="author-name">Ahmed Hassan</div>
+          <div class="author-role">Film Studies Lecturer</div>
+        </div>
+        <div class="stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">Working with Bilal on the documentary was an education in patience and trust-building. He approached every subject with genuine empathy — and it shows in every frame of the final film.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">SR</div>
+        <div>
+          <div class="author-name">Sara Rashid</div>
+          <div class="author-role">Co-Producer</div>
+        </div>
+        <div class="stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">His editing instincts are exceptional — he knows when to cut and when to hold. The Last Letter went through eleven versions because he refused to settle for anything that wasn't fully earned.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">ZK</div>
+        <div>
+          <div class="author-name">Zain Khalid</div>
+          <div class="author-role">Classmate & Actor</div>
+        </div>
+        <div class="stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTIONS -->
+<section id="reflections">
+  <div class="fade-in">
+    <div class="section-tag">06 — Reflections</div>
+    <h2 class="section-title">Self-<em>Assessment</em></h2>
+  </div>
+  <div class="reflections-layout fade-in">
+    <div class="reflection-card">
+      <div class="reflection-icon"><span>◎</span></div>
+      <div class="reflection-title">What I've Learned</div>
+      <p class="reflection-text">Working on Zaavia taught me that filmmaking is ultimately about surrendering control — to the light, to the actors, to the moment. My most important lesson has been that preparation creates the conditions for discovery, but discovery itself cannot be scripted. The gap between intention and outcome is where real cinema lives.</p>
+    </div>
+    <div class="reflection-card">
+      <div class="reflection-icon"><span>△</span></div>
+      <div class="reflection-title">Areas for Growth</div>
+      <p class="reflection-text">I recognise that my sound design and production audio skills lag behind my visual instincts. Post-production sound has been a consistent challenge — particularly creating cohesive soundscapes on limited equipment. I'm actively dedicating time to audio theory and practice to close this gap and approach future projects with equal confidence in both dimensions.</p>
+    </div>
+    <div class="reflection-card">
+      <div class="reflection-icon"><span>◈</span></div>
+      <div class="reflection-title">Proudest Moments</div>
+      <p class="reflection-text">The single frame from Zaavia that opens on a cracked mirror reflecting a busy street — that image arrived on location by accident and became the film's emotional core. Moments like that remind me why I chose this medium. Similarly, earning the trust of documentary subjects who had never appeared on camera is something I hold with deep gratitude.</p>
+    </div>
+    <div class="reflection-card">
+      <div class="reflection-icon"><span>→</span></div>
+      <div class="reflection-title">Next Steps</div>
+      <p class="reflection-text">I'm developing my first 20-minute short that will require a full crew and proper production design — a significant step up in scale and complexity. I'm also pursuing opportunities to work as an assistant on professional sets to understand what sustainable filmmaking looks like beyond the university context, and to build collaborations that extend beyond my immediate circle.</p>
+    </div>
+  </div>
+
+  <div class="self-assessment fade-in">
+    <div class="assessment-title">Skills Self-Assessment</div>
+    <div class="assessment-grid">
+      <div class="assessment-item">
+        <div class="assessment-label">Direction</div>
+        <div class="assessment-score">8.5</div>
+        <div class="assessment-bar"><div class="assessment-bar-fill" style="width:85%"></div></div>
+        <div class="assessment-note">Strong instincts, still refining actor communication methods</div>
+      </div>
+      <div class="assessment-item">
+        <div class="assessment-label">Cinematography</div>
+        <div class="assessment-score">8.0</div>
+        <div class="assessment-bar"><div class="assessment-bar-fill" style="width:80%"></div></div>
+        <div class="assessment-note">Confident with composition; developing lighting versatility</div>
+      </div>
+      <div class="assessment-item">
+        <div class="assessment-label">Editing</div>
+        <div class="assessment-score">8.5</div>
+        <div class="assessment-bar"><div class="assessment-bar-fill" style="width:85%"></div></div>
+        <div class="assessment-note">Intuitive sense of rhythm and pacing; eleven-cut discipline</div>
+      </div>
+      <div class="assessment-item">
+        <div class="assessment-label">Sound Design</div>
+        <div class="assessment-score">6.0</div>
+        <div class="assessment-bar"><div class="assessment-bar-fill" style="width:60%"></div></div>
+        <div class="assessment-note">Identified weakness — active area of study and practice</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Muhammad <span>Bilal</span></div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#reflections">Reflections</a>
+  </div>
+  <div class="footer-copy">© 2024 · Filmmaker · Student Portfolio</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  });
+  (function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) *.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  })();
+  document.querySelectorAll('a, button, .work-card, .testimonial-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = '56px'; ring.style.height = '56px';
+      cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '36px'; ring.style.height = '36px';
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    });
+  });
+
+  // Reel ticker
+  const reelItems = ['Zaavia · Short Film · 5:40','Karachi 3 AM · Documentary','The Last Letter · Drama','Unnamed Spaces · Experimental','Rawayat · Music Video','Craftspeople · Portrait Doc','Director · Writer · Cinematographer','24fps · 1080p · DCP'];
+  const track = document.getElementById('reelTrack');
+  const double = [...reelItems, ...reelItems];
+  track.innerHTML = double.map((item,i) => `<span class="reel-item">${item}</span>${i < double.length - 1 ? '<span class="reel-sep">◆</span>' : ''}`).join('');
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
